@@ -14,11 +14,12 @@ public enum Signs
     Fur,
     Flies,
     Eggs,
-    Swims
+    Swims,
+    Skin
 }
 
 
-class InputManager
+class Encoder
 {
 
     public Dictionary<Animals, byte[]> AnimalToCodeDict = new Dictionary<Animals, byte[]>()
@@ -31,7 +32,7 @@ class InputManager
 
 
 
-    public InputManager()
+    public Encoder()
     {
         foreach (var pair in AnimalToCodeDict)
         {

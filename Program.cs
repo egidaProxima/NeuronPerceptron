@@ -1,12 +1,12 @@
 ﻿using NeuronPerceptron;
 
 
-// signs/params: [beak, fur, fly, eggs, swim] = [1,1,1,1]
+// signs/params: [beak, fur, fly, eggs, swim, skin] = [1,1,1,1,1]
 
 // classification: [bird, mammal, fish] = [1,1,1]
 
 
-var weightsCount = 5;
+var weightsCount = 6;
 var neuronsCount = 3;
 
 var generator = new Generator(min:-1000, max:1000, divider:100,
@@ -14,46 +14,50 @@ var generator = new Generator(min:-1000, max:1000, divider:100,
 
 
 var layer = generator.GetLayer();
+var ioManager = new IOManager();
+var encoder = new Encoder();
 
-var inputManager = new InputManager();
-
-
-
-var trainData = new InputData[]
-{
-    new InputData(inputManager.GetCodeBySigns(), [1,0,0]), // eagle
-    new InputData([1, 0, 0, 1, 1], [1,0,0]), // penguin
-    new InputData([0, 1, 0, 0, 1], [0,1,0]), // dog
-    new InputData([0, 1, 1, 0, 0], [0,1,0]), // bat
-    new InputData([0, 0, 0, 0, 1], [0,1,0]), // rhinoceros
-    new InputData([1, 0, 0, 1, 0], [1,0,0]), // ostrich
-    new InputData([1, 0, 1, 1, 0], [1,0,0]), // sparrow
-    new InputData([1, 1, 0, 1, 1], [0,1,0]), // platypus
-
-    new InputData([0, 1, 0, 0, 1], [0,1,0]), // bear
-    new InputData([0, 0, 0, 0, 0], [0,1,0]), // elephant
-    new InputData([0, 0, 0, 1, 1], [0,0,1]), // shark
-    new InputData([0, 0, 1, 1, 1], [0,0,1]), // fly-fish
-};
+List<InputData> trainData = ioManager.GetTrainData().ToList();
 
 
-int trainCount = 2000;
+int trainCount = 5000;
 float studySpeed = 0.1f;
 
 for (int i = 0; i < trainCount; i++)
 {
-    for (int j = 0; j < trainData.Length; j++)
+    for (int j = 0; j < trainData.Count; j++)
     {
         layer.Train(inputs: trainData[j].Signs, trainData[j].RightAnswer, studySpeed);
     }
 }
 
-for (int i = 0; i < trainData.Length; i++)
+trainData.AddRange(ioManager.GetTestData().ToList());
+
+for (int i = 0; i < trainData.Count; i++)
 {
-    Console.WriteLine($"i: {i}");
+    Console.ForegroundColor = ConsoleColor.White;
+    Console.WriteLine($"i: {i}; animal: {ioManager.DefineAnimalNameByCode(trainData[i].Signs)}");
+
+
     var predict = layer.Predict(trainData[i].Signs);
-    for (int j = 0; j < predict.Length; j++)
+    var sureness = Math.Round(ioManager.DefineRightAnswerSureness(predict, trainData[i].RightAnswer), 3);
+
+    if (sureness > 0.7) Console.ForegroundColor = ConsoleColor.Green;
+    else Console.ForegroundColor = ConsoleColor.Red;
+
+    Console.WriteLine($"  sureness: {sureness}");
+
+    //var animals = ioManager.Get
+
+    if (sureness < 0.5)
     {
-        Console.WriteLine($"  prediction: {Math.Round(predict[j], 3)}; right answer: {trainData[i].RightAnswer[j]}");
+        Console.WriteLine($"  predict:");
+        foreach (var pr in predict)
+            Console.WriteLine($"    {Math.Round(pr, 3)}");
     }
+
+    /*for (int j = 0; j < predict.Length; j++)
+    {
+        Console.WriteLine($"{ioManager.DefineAnimalNameByCode(trainData[i].Signs)}: {ioManager.DefineRightAnswerSureness(predict, trainData[i].RightAnswer)}");
+    }*/
 }

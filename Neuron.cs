@@ -65,6 +65,8 @@ class Neuron
 
         return NeuronParams;
     }
+
+
     /*public NeuronParams Train(byte[] inputs, double rightAnswer, double studySpeed)
     {
          var predict = Predict(inputs);
