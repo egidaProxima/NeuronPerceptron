@@ -5,13 +5,13 @@ namespace NeuronPerceptron;
 public class Animal
 {
     public byte[] Signs { get; set; }
-    public byte[] TypeCode { get; set; }
+    public Animals Type { get; set; }
     public string Name { get; set; }
 
-    public Animal(byte[] signs, byte[] type, string name)
+    public Animal(byte[] signs, Animals type, string name)
     {
         Signs = signs;
-        TypeCode = type;
+        Type = type;
         Name = name;
     }
 }
@@ -34,17 +34,25 @@ class IOManager
 
         _rawTrainData =
         [
-            new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Flies), _encoder.GetCodeByAnimal(Animals.Bird), "eagle"),
-            new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Swims), _encoder.GetCodeByAnimal(Animals.Bird), "penguin"),
-            new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Swims), _encoder.GetCodeByAnimal(Animals.Mammal), "dog"),
+            new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Flies), Animals.Bird, "eagle"),
+            new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Swims), Animals.Bird, "penguin"),
+            new(_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs), Animals.Bird, "ostrich"),
 
-            new(_encoder.GetCodeBySigns(Signs.Fur, Signs.Flies, Signs.Skin), _encoder.GetCodeByAnimal(Animals.Mammal), "bat"),
-            new(_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs), _encoder.GetCodeByAnimal(Animals.Bird), "ostrich"),
-            new(_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Fur, Signs.Swims), _encoder.GetCodeByAnimal(Animals.Mammal), "platypus"),
+            
+            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs, Signs.Skin, Signs.Teeth), Animals.Fish, "shark"),
+            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Flies, Signs.Eggs), Animals.Fish, "fly-fish"),
 
-            new(_encoder.GetCodeBySigns(Signs.Fur, Signs.Swims), _encoder.GetCodeByAnimal(Animals.Mammal), "bear"),
-            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs, Signs.Skin), _encoder.GetCodeByAnimal(Animals.Fish), "shark"),
-            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Flies, Signs.Eggs), _encoder.GetCodeByAnimal(Animals.Fish), "fly-fish"),
+
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Teeth), Animals.Mammal, "dolphin"),
+            new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Flies, Signs.Skin), Animals.Mammal, "bat"),
+            new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Fur, Signs.Swims), Animals.Mammal, "platypus"),
+            new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Swims, Signs.Teeth), Animals.Mammal, "dog"),
+            new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Teeth), Animals.Mammal, "cat"),
+
+
+            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Teeth, Signs.Swims), Animals.Reptile, "crocodile"),
+            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims), Animals.Reptile, "snake"),
+            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin), Animals.Reptile, "snake"),
         ];
 
         _trainData = BuildData(_rawTrainData);
@@ -52,8 +60,7 @@ class IOManager
 
         _rawTestData =
         [
-            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin), _encoder.GetCodeByAnimal(Animals.Mammal), "dolphin"),
-            new (_encoder.GetCodeBySigns(Signs.Fur), _encoder.GetCodeByAnimal(Animals.Mammal), "cat"),
+            //new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth), Animals.Mammal, "cat-bald"),
         ];
 
         _testData = BuildData(_rawTestData);
@@ -69,7 +76,7 @@ class IOManager
 
         for (int i = 0; i < list.Count; i++)
         {
-            data[i] = new InputData(list[i].Signs, list[i].TypeCode);
+            data[i] = new InputData(list[i].Signs, _encoder.GetCodeByAnimalType(list[i].Type));
         }
 
         return data;
