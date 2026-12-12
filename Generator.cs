@@ -1,4 +1,5 @@
-﻿using System;
+﻿using NeuronPerceptron.Layers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,34 +16,34 @@ class Generator
     public int Divider { get; set; }
 
 
-    public int WeightsCount { get; set; }
-    public int NeuronsCount { get; set; }
+    //public int WeightsCount { get; set; }
+    //public int NeuronsCount { get; set; }
 
 
 
     private Random _random { get; set; }
 
 
-    public Generator(int min, int max, int divider, int weightsCount, int neuronsCount)
+    public Generator(int min, int max, int divider/*, int weightsCount, int neuronsCount*/)
     {
         Max = max;
         Min = min;
         Divider = divider;
 
-        WeightsCount = weightsCount;
-        NeuronsCount = neuronsCount;
+        //WeightsCount = weightsCount;
+        //NeuronsCount = neuronsCount;
 
         _random = new Random();
     }
 
-    public double GetFloat()
+    private double GetFloat()
     {
         return _random.Next(Min, Max) / Divider;
     }
 
-    public double[] GetWeights()
+    private double[] GetWeights(int count)
     {
-        var weights = new double[WeightsCount];
+        var weights = new double[count];
 
         for (int i = 0; i < weights.Length; i++)
         {
@@ -51,25 +52,50 @@ class Generator
 
         return weights;
     }
-    public NeuronParams GetNeuronParams()
+    private NeuronParams GetNeuronParams(int count)
     {
-        return new NeuronParams { Weights = GetWeights(), Offset = GetFloat() };
+        return new NeuronParams { Weights = GetWeights(count), Offset = GetFloat() };
     }
 
-    public Neuron GetNeuron()
+    private Neuron GetNeuron(int count)
     {
-        return new Neuron { NeuronParams = GetNeuronParams() };
+        return new Neuron { NeuronParams = GetNeuronParams(count) };
     }
 
-    public Layer GetLayer()
-    {
-        var neurons = new Neuron[NeuronsCount];
 
-        for (int i = 0; i < neurons.Length; i++)
+    private Neuron[] GetNeurons(int neuronsCount, int weightsCount)
+    {
+        var neurons = new Neuron[neuronsCount];
+
+        for (int i = 0; i < neuronsCount; i++)
         {
-            neurons[i] = GetNeuron();
+            neurons[i] = GetNeuron(weightsCount);
         }
+        return neurons;
+    }
 
-        return new Layer { Neurons = neurons };
+
+    private OutputLayer GetOutputLayer(int neuronsCount, int weightsCount)
+    {
+        var neurons = GetNeurons(neuronsCount, weightsCount);
+
+        return new OutputLayer { Neurons = neurons };
+    }
+
+    private HiddenLayer GetHiddenLayer(int neuronsCount, int weightsCount, double aLReLU)
+    {
+        var neurons = GetNeurons(neuronsCount, weightsCount);
+
+        return new HiddenLayer { Neurons = neurons, a = aLReLU };
+    }
+
+    public NeuronNetwork GetNeuronNetwork(/*int layersCount, */int neuronsCount, int weightsCount, double aLReLU)
+    {
+        var hiddenLayer = GetHiddenLayer(neuronsCount, weightsCount, aLReLU);
+        var outputLayer = GetOutputLayer(neuronsCount, weightsCount);
+
+        var network = new NeuronNetwork { HiddenLayer = hiddenLayer, OutputLayer = outputLayer };
+
+        return network;
     }
 }

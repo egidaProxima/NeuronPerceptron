@@ -13,11 +13,6 @@ class Neuron
 {
     public NeuronParams NeuronParams { get; set; } = null!;
 
-    /*public Neuron(NeuronParams neuronParams)
-    {
-        NeuronParams = neuronParams;
-    }*/
-
 
     public override string ToString()
     {
@@ -34,7 +29,7 @@ class Neuron
     }
 
 
-    public double Predict(byte[] inputs)
+    public double Predict(double[] inputs)
     {
         if (NeuronParams == null)
             throw new NullReferenceException(message:$"params aren't set");
@@ -46,15 +41,14 @@ class Neuron
         double prediction = 0;
         for (int i = 0; i < NeuronParams.Weights.Length; i++)
         {
-            prediction += NeuronParams.Weights[i] * inputs[i] + NeuronParams.Offset;
+            prediction += NeuronParams.Weights[i] * inputs[i];
         }
 
-        //return Functions.FSigma(prediction);
-        return prediction;
+        return prediction + NeuronParams.Offset;
     }
 
 
-    public NeuronParams Train(byte[] inputs, double error, double studySpeed)
+    public NeuronParams Train(double[] inputs, double error, double studySpeed)
     {
         for (int i = 0; i < NeuronParams.Weights.Length; i++)
         {
@@ -66,20 +60,8 @@ class Neuron
         return NeuronParams;
     }
 
-
-    /*public NeuronParams Train(byte[] inputs, double rightAnswer, double studySpeed)
+    public double[] GetWeights()
     {
-         var predict = Predict(inputs);
-
-         var dSigma = 2 * (predict - rightAnswer) * predict * (1 - predict);
-
-         for (int i = 0; i < NeuronParams.Weights.Length; i++)
-         {
-             NeuronParams.Weights[i] = NeuronParams.Weights[i] - studySpeed * (dSigma * inputs[i]);
-         }
-
-         NeuronParams.Offset = NeuronParams.Offset - studySpeed * dSigma;
-
-         return NeuronParams;
-    }*/
+        return NeuronParams.Weights;
+    }
 }

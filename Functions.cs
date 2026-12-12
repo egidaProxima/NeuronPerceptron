@@ -27,7 +27,17 @@ public static class Functions
         return z;
     }
 
-    public static double[] CalculateErrorRange(double[] prediction, byte[] target)
+    public static double[] LReLU(double[] z, double a)
+    {
+        for (int i = 0; i < z.Length; i++)
+        {
+            z[i] = Math.Max(a * z[i], z[i]);
+        }
+
+        return z;
+    }
+
+    /*public static double[] CalculateErrorRange(double[] prediction, byte[] target)
     {
         double[] error = new double[prediction.Length];
 
@@ -37,7 +47,7 @@ public static class Functions
         }
 
         return error;
-    }
+    }*/
 
     /*public static double CrossEntropyLoss(byte rightAnswer) // 1 or 0
     {

@@ -27,14 +27,14 @@ public enum Signs
 class Encoder
 {
 
-    public Dictionary<Animals, byte[]> AnimalToCodeDict = new Dictionary<Animals, byte[]>()
+    public Dictionary<Animals, double[]> AnimalToCodeDict = new Dictionary<Animals, double[]>()
     {
         { Animals.Bird, [1,0,0,0] },
         { Animals.Mammal, [0,1,0,0] },
         { Animals.Fish, [0,0,1,0] },
         { Animals.Reptile, [0,0,0,1] },
     };
-    public Dictionary<byte[], Animals> CodeToAnimalDict = new(new ByteArrayComparer());
+    public Dictionary<double[], Animals> CodeToAnimalDict = new(new DoubleArrayComparer());
 
 
 
@@ -48,7 +48,7 @@ class Encoder
         }
     }
 
-    public Animals GetAnimalTypeByCode(byte[] bytes)
+    public Animals GetAnimalTypeByCode(double[] bytes)
     {
         if (!CodeToAnimalDict.TryGetValue(bytes, out var type))
             return Animals.None;
@@ -57,15 +57,15 @@ class Encoder
         return type;
     }
 
-    public byte[] GetCodeByAnimalType(Animals animal)
+    public double[] GetCodeByAnimalType(Animals animal)
     {
         return AnimalToCodeDict[animal];
     }
 
-    public byte[] GetCodeBySigns(params Signs[] signs)
+    public double[] GetCodeBySigns(params Signs[] signs)
     {
         var enumValues = Enum.GetValues<Signs>();
-        byte[] bytes = new byte[enumValues.Length];
+        double[] bytes = new double[enumValues.Length];
 
         for (int i = 0; i < enumValues.Length; i++)
         {        
@@ -79,16 +79,16 @@ class Encoder
     }
 }
 
-public class ByteArrayComparer : IEqualityComparer<byte[]>
+public class DoubleArrayComparer : IEqualityComparer<double[]>
 {
-    public bool Equals(byte[]? x, byte[]? y)
+    public bool Equals(double[]? x, double[]? y)
     {
         if (ReferenceEquals(x, y)) return true;
         if (x is null || y is null) return false;
         return x.SequenceEqual(y);
     }
 
-    public int GetHashCode(byte[] obj)
+    public int GetHashCode(double[] obj)
     {
         var hash = new HashCode();
         foreach (byte b in obj)

@@ -4,9 +4,9 @@ namespace NeuronPerceptron;
 
 class InputData
 {
-    public byte[] Signs { get; set; }
-    public byte[] RightAnswer { get; set; }
-    public InputData(byte[] signs, byte[] rightAnswer)
+    public double[] Signs { get; set; }
+    public double[] RightAnswer { get; set; }
+    public InputData(double[] signs, double[] rightAnswer)
     {
         Signs = signs;
         RightAnswer = rightAnswer;

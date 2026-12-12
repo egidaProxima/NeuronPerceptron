@@ -1,14 +1,17 @@
-﻿
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace NeuronPerceptron;
+namespace NeuronPerceptron.Layers;
 
-class Layer
+class HiddenLayer : Layer
 {
-    public Neuron[] Neurons { get; set; } = null!;
+    public double a { get; set; }
 
 
-
-    public double[] Predict(byte[] inputs)
+    public override double[] Predict(double[] inputs)
     {
         var neuronPredictions = new double[Neurons.Length];
 
@@ -17,12 +20,12 @@ class Layer
             neuronPredictions[i] = Neurons[i].Predict(inputs);
         }
 
-        var neuronsDecision = Functions.SoftMax(neuronPredictions);
+        var neuronsDecision = Functions.LReLU(neuronPredictions, a);
 
         return neuronsDecision;
     }
 
-    public void Train(byte[] inputs, byte[] rightAnswer, double studySpeed)
+    public override void Train(double[] inputs, double[] rightAnswer, double studySpeed)
     {
         var neuronsDecision = Predict(inputs);
 

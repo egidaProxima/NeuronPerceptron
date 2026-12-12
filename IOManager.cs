@@ -4,11 +4,11 @@ namespace NeuronPerceptron;
 
 public class Animal
 {
-    public byte[] Signs { get; set; }
+    public double[] Signs { get; set; }
     public Animals Type { get; set; }
     public string Name { get; set; }
 
-    public Animal(byte[] signs, Animals type, string name)
+    public Animal(double[] signs, Animals type, string name)
     {
         Signs = signs;
         Type = type;
@@ -47,12 +47,12 @@ class IOManager
             new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Flies, Signs.Skin), Animals.Mammal, "bat"),
             new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Fur, Signs.Swims), Animals.Mammal, "platypus"),
             new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Swims, Signs.Teeth), Animals.Mammal, "dog"),
-            new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Teeth), Animals.Mammal, "cat"),
+            new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Teeth, Signs.Skin), Animals.Mammal, "cat"),
 
 
             new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Teeth, Signs.Swims), Animals.Reptile, "crocodile"),
             new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims), Animals.Reptile, "snake"),
-            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin), Animals.Reptile, "snake"),
+            //new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin), Animals.Reptile, "snake"),
         ];
 
         _trainData = BuildData(_rawTrainData);
@@ -60,14 +60,11 @@ class IOManager
 
         _rawTestData =
         [
-            //new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth), Animals.Mammal, "cat-bald"),
+            new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth), Animals.Mammal, "cat-bald"),
+            new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth, Signs.Beak, Signs.Eggs, Signs.Flies), Animals.Reptile, "ptyro"),
         ];
 
         _testData = BuildData(_rawTestData);
-
-        // signs/params: [beak, fur, fly, eggs, swim] = [1,1,1,1]
-
-        // classification: [bird, mammal, fish] = [1,1,1]
     }
 
     public InputData[] BuildData(IList<Animal> list)
@@ -92,7 +89,7 @@ class IOManager
         return _testData;
     }
 
-    public string DefineAnimalNameByCode(byte[] signsBytes)
+    public string DefineAnimalNameByCode(double[] signsBytes)
     {
         for (int i = 0; i < _trainData.Length; i++)
         {
@@ -108,7 +105,7 @@ class IOManager
         return "<unknown>";
     }
 
-    public double DefineRightAnswerSureness(double[] prediction, byte[] rightAnswer)
+    public double DefineRightAnswerSureness(double[] prediction, double[] rightAnswer)
     {
         for (int i = 0; i < rightAnswer.Length; i++)
         {

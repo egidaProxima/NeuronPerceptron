@@ -9,11 +9,12 @@
 var weightsCount = 7;
 var neuronsCount = 4;
 
-var generator = new Generator(min:-1000, max:1000, divider:100,
-    weightsCount:weightsCount, neuronsCount:neuronsCount);
+var generator = new Generator(min:-1000, max:1000, divider:100/*,
+    weightsCount:weightsCount, neuronsCount:neuronsCount*/);
 
 
-var layer = generator.GetLayer();
+//var layer = generator.GetOutputLayer(neuronsCount, weightsCount);
+
 var ioManager = new IOManager();
 var encoder = new Encoder();
 
