@@ -10,7 +10,7 @@ public enum Animals
     Bird,
     Mammal,
     Fish,
-    Reptile
+    //Reptile
 }
 public enum Signs
 {
@@ -29,10 +29,10 @@ class Encoder
 
     public Dictionary<Animals, double[]> AnimalToCodeDict = new Dictionary<Animals, double[]>()
     {
-        { Animals.Bird, [1,0,0,0] },
-        { Animals.Mammal, [0,1,0,0] },
-        { Animals.Fish, [0,0,1,0] },
-        { Animals.Reptile, [0,0,0,1] },
+        { Animals.Bird, [1,0,0] },
+        { Animals.Mammal, [0,1,0] },
+        { Animals.Fish, [0,0,1] },
+        //{ Animals.Reptile, [0,0,0,1] },
     };
     public Dictionary<double[], Animals> CodeToAnimalDict = new(new DoubleArrayComparer());
 

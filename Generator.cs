@@ -86,7 +86,7 @@ class Generator
     {
         var neurons = GetNeurons(neuronsCount, weightsCount);
 
-        return new HiddenLayer { Neurons = neurons, a = aLReLU };
+        return new HiddenLayer { Neurons = neurons, AReLU = aLReLU };
     }
 
     public NeuronNetwork GetNeuronNetwork(int signsCount, int classificationsCount, int hiddenNeuronsInLayerCount, double aLReLU, double studySpeed)

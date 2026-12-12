@@ -31,7 +31,7 @@ public static class Functions
     {
         for (int i = 0; i < z.Length; i++)
         {
-            z[i] = Math.Max(a * z[i], z[i]);
+            z[i] = z[i] > 0 ? z[i] : z[i] * a;  /*Math.Max(a * z[i], z[i])*/
         }
 
         return z;

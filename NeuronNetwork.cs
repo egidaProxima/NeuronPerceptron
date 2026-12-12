@@ -15,6 +15,19 @@ class NeuronNetwork
 
 
 
+    public override string ToString()
+    {
+        return base.ToString()!;
+        /*var hiddenLayer = HiddenLayer.ToString();
+        var outputLayer = OutputLayer.ToString();
+
+        return $"network:\n" +
+            $" hidden layer:\n" +
+            $"  {hiddenLayer} " +
+            $" output layer:\n" +
+            $"  {outputLayer}";*/
+    }
+
     public double[] HiddenPredict(double[] inputs)
     {
         var predict = HiddenLayer.Predict(inputs);
@@ -32,29 +45,28 @@ class NeuronNetwork
     public void Train(double[] inputs, double[] rightAnswer)
     {
         var hiddenPredict = HiddenPredict(inputs);
-        var predict = Predict(inputs, hiddenPredict);
-
+        
         var outputErrors = OutputLayer.GetErrors(hiddenPredict, rightAnswer);
 
-        double[] hiddenRights = new double[HiddenLayer.Neurons.Length];
+        double[] hiddenErrors = new double[HiddenLayer.Neurons.Length];
 
 
-        for (int i = 0; i < hiddenRights.Length; i++)
+        for (int i = 0; i < hiddenErrors.Length; i++)
         {
-            double[] weights = OutputLayer.GetWeights(i);
+            double[] weights = OutputLayer.GetWeights(i); // i'th of weights of neurons of output layer 
             double sum = 0;
 
             for (int j = 0; j < weights.Length; j++)
             {
-                sum += outputErrors[i] * weights[j];
+                sum += outputErrors[j] * weights[j];
             }
 
-            sum = sum > 0 ? 1 : AReLU;
+            sum *= hiddenPredict[i] > 0 ? 1 : AReLU;
 
-            hiddenRights[i] = sum;
+            hiddenErrors[i] = sum;
         }
 
-        HiddenLayer.Train(inputs, hiddenRights, StudySpeed);
+        HiddenLayer.Train(inputs, hiddenErrors, StudySpeed);
 
         OutputLayer.Train(hiddenPredict, rightAnswer, StudySpeed);
     }

@@ -7,14 +7,13 @@
 
 
 var signsCount = 7;
-var classificationsCount = 4;
-var hiddenNeuronsInLayerCount = 3;
+var classificationsCount = 3;
+var hiddenNeuronsInLayerCount = 8;
 
-float studySpeed = 0.1f;
+float studySpeed = 0.2f;
 double aReLU = 0.01;
 
-var generator = new Generator(min:-1000, max:1000, divider:100/*,
-    weightsCount:weightsCount, neuronsCount:neuronsCount*/);
+var generator = new Generator(min:-50, max:50, divider:100);
 
 
 var network = generator.GetNeuronNetwork(signsCount, classificationsCount, hiddenNeuronsInLayerCount, aReLU, studySpeed);
@@ -25,19 +24,30 @@ var encoder = new Encoder();
 List<InputData> trainData = ioManager.GetTrainData().ToList();
 
 
-int trainCount = 1000;
+int trainCount = 3;
 
 for (int i = 0; i < trainCount; i++)
 {
+    Console.ForegroundColor = ConsoleColor.DarkCyan;
+    Console.WriteLine($"###  TRAIN: {i}");
+
     for (int j = 0; j < trainData.Count; j++)
     {
         network.Train(inputs: trainData[j].Signs, trainData[j].RightAnswer);
+
+
+        PrintMessage(j);
     }
 }
 
 trainData.AddRange(ioManager.GetTestData().ToList());
 
 for (int i = 0; i < trainData.Count; i++)
+{
+    PrintMessage(i);
+}
+
+void PrintMessage(int i)
 {
     Console.ForegroundColor = ConsoleColor.White;
     Console.WriteLine($"i: {i}; animal: {ioManager.DefineAnimalNameByCode(trainData[i].Signs)}");

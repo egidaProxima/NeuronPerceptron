@@ -8,7 +8,7 @@ namespace NeuronPerceptron.Layers;
 
 class HiddenLayer : Layer
 {
-    public double a { get; set; }
+    public double AReLU { get; set; }
 
 
     public override double[] Predict(double[] inputs)
@@ -20,19 +20,15 @@ class HiddenLayer : Layer
             neuronPredictions[i] = Neurons[i].Predict(inputs);
         }
 
-        var neuronsDecision = Functions.LReLU(neuronPredictions, a);
+        var neuronsDecision = Functions.LReLU(neuronPredictions, AReLU);
 
         return neuronsDecision;
     }
 
-    public override void Train(double[] inputs, double[] rightAnswer, double studySpeed)
+    public override void Train(double[] inputs, double[] errors, double studySpeed)
     {
-        var neuronsDecision = Predict(inputs);
-
-        var errors = new double[Neurons.Length];
         for (int i = 0; i < Neurons.Length; i++)
         {
-            errors[i] = neuronsDecision[i] - rightAnswer[i];
             Neurons[i].Train(inputs, errors[i], studySpeed);
         }
     }
