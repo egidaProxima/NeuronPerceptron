@@ -25,16 +25,15 @@ class OutputLayer : Layer
 
     public override void Train(double[] inputs, double[] rightAnswer, double studySpeed)
     {
-        var neuronsDecision = Predict(inputs);
+        var errors = GetErrors(inputs, rightAnswer);
 
-        var errors = new double[Neurons.Length];
+
         for (int i = 0; i < Neurons.Length; i++)
         {
-            errors[i] = neuronsDecision[i] - rightAnswer[i];
             Neurons[i].Train(inputs, errors[i], studySpeed);
         }
     }
-
+    
     public double[] GetErrors(double[] inputs, double[] rightAnswer)
     {
         var neuronsDecision = Predict(inputs);
@@ -48,8 +47,15 @@ class OutputLayer : Layer
         return errors;
     }
 
-    public double[] GetWeights()
+    public double[] GetWeights(int weightIndex)
     {
-        return Neurons
+        double[] weights = new double[Neurons.Length];
+
+        for (int i = 0; i < Neurons.Length; i++)
+        {
+            weights[i] = Neurons[i].GetWeights()[weightIndex];
+        }
+
+        return weights;
     }
 }

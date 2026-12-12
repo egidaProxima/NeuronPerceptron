@@ -89,12 +89,12 @@ class Generator
         return new HiddenLayer { Neurons = neurons, a = aLReLU };
     }
 
-    public NeuronNetwork GetNeuronNetwork(/*int layersCount, */int neuronsCount, int weightsCount, double aLReLU)
+    public NeuronNetwork GetNeuronNetwork(int signsCount, int classificationsCount, int hiddenNeuronsInLayerCount, double aLReLU, double studySpeed)
     {
-        var hiddenLayer = GetHiddenLayer(neuronsCount, weightsCount, aLReLU);
-        var outputLayer = GetOutputLayer(neuronsCount, weightsCount);
+        var hiddenLayer = GetHiddenLayer(hiddenNeuronsInLayerCount, signsCount, aLReLU);
+        var outputLayer = GetOutputLayer(classificationsCount, hiddenNeuronsInLayerCount);
 
-        var network = new NeuronNetwork { HiddenLayer = hiddenLayer, OutputLayer = outputLayer };
+        var network = new NeuronNetwork { HiddenLayer = hiddenLayer, OutputLayer = outputLayer, StudySpeed = studySpeed, AReLU = aLReLU };
 
         return network;
     }
