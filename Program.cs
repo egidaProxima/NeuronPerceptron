@@ -7,10 +7,10 @@
 
 
 var signsCount = 7;
-var classificationsCount = 3;
+var classificationsCount = 4;
 var hiddenNeuronsInLayerCount = 8;
 
-float studySpeed = 0.2f;
+float studySpeed = 0.1f;
 double aReLU = 0.01;
 
 var generator = new Generator(min:-50, max:50, divider:100);
@@ -24,19 +24,21 @@ var encoder = new Encoder();
 List<InputData> trainData = ioManager.GetTrainData().ToList();
 
 
-int trainCount = 3;
+int trainCount = 1000;
 
 for (int i = 0; i < trainCount; i++)
 {
-    Console.ForegroundColor = ConsoleColor.DarkCyan;
-    Console.WriteLine($"###  TRAIN: {i}");
+    //Console.ForegroundColor = ConsoleColor.DarkCyan;
+    //Console.WriteLine($"###  TRAIN: {i}");
 
     for (int j = 0; j < trainData.Count; j++)
     {
         network.Train(inputs: trainData[j].Signs, trainData[j].RightAnswer);
 
+        //if(i % 10 == 0)
+            //Console.WriteLine(network.ToString());
 
-        PrintMessage(j);
+        //PrintMessage(j);
     }
 }
 

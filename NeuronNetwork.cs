@@ -17,15 +17,14 @@ class NeuronNetwork
 
     public override string ToString()
     {
-        return base.ToString()!;
-        /*var hiddenLayer = HiddenLayer.ToString();
+        var hiddenLayer = HiddenLayer.ToString();
         var outputLayer = OutputLayer.ToString();
 
         return $"network:\n" +
             $" hidden layer:\n" +
-            $"  {hiddenLayer} " +
+            $"  {hiddenLayer}\n" +
             $" output layer:\n" +
-            $"  {outputLayer}";*/
+            $"  {outputLayer}\n";
     }
 
     public double[] HiddenPredict(double[] inputs)

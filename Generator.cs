@@ -38,7 +38,7 @@ class Generator
 
     private double GetFloat()
     {
-        return _random.Next(Min, Max) / Divider;
+        return _random.Next(Min, Max) / (double)Divider;
     }
 
     private double[] GetWeights(int count)
