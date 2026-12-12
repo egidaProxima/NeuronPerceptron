@@ -6,7 +6,7 @@
 // classification: [bird, mammal, fish] = [1,1,1]
 
 
-var signsCount = 7;
+var signsCount = 8;
 var classificationsCount = 4;
 var hiddenNeuronsInLayerCount = 8;
 

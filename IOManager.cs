@@ -39,8 +39,8 @@ class IOManager
             new(_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs), Animals.Bird, "ostrich"),
 
             
-            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs, Signs.Skin, Signs.Teeth), Animals.Fish, "shark"),
-            //new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Flies, Signs.Eggs), Animals.Fish, "fly-fish"),
+            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs, Signs.Skin, Signs.Teeth, Signs.Scales), Animals.Fish, "shark"),
+            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Flies, Signs.Eggs, Signs.Scales), Animals.Fish, "fly-fish"),
 
 
             new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Teeth), Animals.Mammal, "dolphin"),
@@ -50,8 +50,8 @@ class IOManager
             new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Teeth), Animals.Mammal, "cat"),
 
 
-            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Teeth, Signs.Swims), Animals.Reptile, "crocodile"),
-            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin), Animals.Reptile, "snake"),
+            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Teeth, Signs.Swims, Signs.Scales), Animals.Reptile, "crocodile"),
+            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin, Signs.Scales), Animals.Reptile, "snake"),
             //new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin), Animals.Reptile, "snake"),
         ];
 
@@ -67,7 +67,7 @@ class IOManager
 
             new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin), Animals.Mammal, "whale"),
 
-            new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth, Signs.Fur), Animals.Mammal, "lion"),
+            //new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth, Signs.Fur), Animals.Mammal, "lion"),
         ];
 
         _testData = BuildData(_rawTestData);

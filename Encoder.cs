@@ -20,7 +20,9 @@ public enum Signs
     Eggs,
     Swims,
     Skin,
-    Teeth
+    Teeth,
+    Scales,
+
 }
 
 
