@@ -4,7 +4,7 @@ using System;
 
 var signsCount = 7;
 var classificationsCount = 4;
-var hiddenNeuronsInLayerCount = 10;
+var hiddenNeuronsInLayerCount = 8;
 
 
 
@@ -62,42 +62,68 @@ for (int i = 0; i < 4; i++)
 
 
 
-List<InputData> trainData = ioManager.GetTrainData().ToList();
+List<InputData> trainDataList = ioManager.GetTrainData().ToList();
+
+InputData[] trainDataArray = trainDataList.ToArray();
 
 
-int trainCount = 1000;
+int trainCount = 100;
+
+double batchPercentOfTheData = 0.25;
+
+int batchSize = Math.Min((int)(trainDataArray.Length * batchPercentOfTheData), trainDataArray.Length);
+
 
 double totalEntropy = 0;
 
+// 15, 15.1, 15.2, 17, 19, итоговый тест по теории проектирования 
+
 for (int i = 0; i < trainCount; i++)
 {
-    //Console.ForegroundColor = ConsoleColor.DarkCyan;
-    //Console.WriteLine($"###  TRAIN: {i}");
+    //Random.Shared.Shuffle(trainDataArray);
 
-    //var trainBatch = trainData.Shulffle();
 
-    for (int j = 0; j < trainData.Count; j++)
+    // one train
+    for (int b = 0; b < trainDataArray.Length; b += batchSize)
     {
-        network.Train(inputs: trainData[j].Signs, trainData[j].RightAnswer, out var entropy);
 
-        totalEntropy += entropy;
 
-        //if(i % 10 == 0)
-            //Console.WriteLine(network.ToString());
+        //one batch
+        for (int j = b; j < b + Math.Min(batchSize, trainDataArray.Length); j++)
+        {
+            network.Train(inputs: trainDataArray[j].Signs, trainDataArray[j].RightAnswer, out var entropy);
 
-        //PrintMessage(j);
+            totalEntropy += entropy;
+        }
     }
+
 
     if(i % 10 == 0)
         Console.WriteLine(Math.Round(totalEntropy, 3));
 
-    totalEntropy = 0;
+    /*
+    Console.WriteLine($"hidden weights matrix");
+    var hiddenNeurons = network.HiddenLayer.Weights;
+    for (int m = 0; m < hiddenNeurons.GetLength(0); m++)
+    {
+        for (int n = 0; n < hiddenNeurons.GetLength(1); n++)
+        {
+            Console.Write($" {Math.Round(hiddenNeurons[m,n],2)}");
+        }
+        Console.WriteLine();
+    }*/
+
+   totalEntropy = 0;
 }
 
-trainData.AddRange(ioManager.GetTestData().ToList());
 
 
-for (int i = 0; i < trainData.Count; i++)
+
+
+trainDataList.AddRange(ioManager.GetTestData().ToList());
+
+
+for (int i = 0; i < trainDataList.Count; i++)
 {
     PrintMessage(i);
 }
@@ -105,16 +131,16 @@ for (int i = 0; i < trainData.Count; i++)
 void PrintMessage(int i)
 {
     Console.ForegroundColor = ConsoleColor.White;
-    Console.WriteLine($"i: {i}; animal: {ioManager.DefineAnimalNameByCode(trainData[i].Signs)}");
+    Console.WriteLine($"i: {i}; animal: {ioManager.DefineAnimalNameByCode(trainDataList[i].Signs)}");
 
 
-    var predict = network.Predict(trainData[i].Signs);
-    var sureness = Math.Round(ioManager.DefineRightAnswerSureness(predict, trainData[i].RightAnswer), 3);
+    var predict = network.Predict(trainDataList[i].Signs);
+    var sureness = Math.Round(ioManager.DefineRightAnswerSureness(predict, trainDataList[i].RightAnswer), 3);
 
     if (sureness > 0.7) Console.ForegroundColor = ConsoleColor.Green;
     else Console.ForegroundColor = ConsoleColor.Red;
 
-    Console.WriteLine($"  sureness: {sureness} ({encoder.GetAnimalTypeByCode(trainData[i].RightAnswer)})");
+    Console.WriteLine($"  sureness: {sureness} ({encoder.GetAnimalTypeByCode(trainDataList[i].RightAnswer)})");
 
 
     if (sureness < 0.5)

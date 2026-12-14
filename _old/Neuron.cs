@@ -1,7 +1,4 @@
-﻿
-
-
-namespace NeuronPerceptron;
+﻿namespace NeuronPerceptron._old;
 
 public class NeuronParams
 {

@@ -38,9 +38,36 @@ class Generator
 
     private double GetFloat()
     {
+        //return _random.NextDouble() * 2 - 1; // He method
         return _random.Next(Min, Max) / (double)Divider;
     }
 
+    private double[,] GetMatrix(int m, int n)
+    {
+        double[,] matrix = new double[m,n];
+
+        for (int i = 0; i < m; i++)
+        {
+            for (int j = 0; j < n; j++)
+            {
+                matrix[i,j] = GetFloat();
+            }
+        }
+
+        return matrix;
+    }
+
+    private double[] GetArray(int n)
+    {
+        double[] arr = new double[n];
+        for (int j = 0; j < n; j++)
+        {
+            arr[j] = GetFloat();
+        }
+
+        return arr;
+    }
+    /*
     private double[] GetWeights(int count)
     {
         var weights = new double[count];
@@ -52,11 +79,12 @@ class Generator
 
         return weights;
     }
+    
     private NeuronParams GetNeuronParams(int count)
     {
         return new NeuronParams { Weights = GetWeights(count), Offset = GetFloat() };
     }
-
+    
     private Neuron GetNeuron(int count)
     {
         return new Neuron { NeuronParams = GetNeuronParams(count) };
@@ -72,21 +100,24 @@ class Generator
             neurons[i] = GetNeuron(weightsCount);
         }
         return neurons;
-    }
+    }*/
 
 
     private OutputLayer GetOutputLayer(int neuronsCount, int weightsCount)
     {
-        var neurons = GetNeurons(neuronsCount, weightsCount);
+        var weights = GetMatrix(neuronsCount, weightsCount);
+        var offsets = GetArray(neuronsCount);
 
-        return new OutputLayer { Neurons = neurons };
+        return new OutputLayer { Weights = weights, Offsets = offsets };
     }
 
     private HiddenLayer GetHiddenLayer(int neuronsCount, int weightsCount, double aLReLU)
     {
-        var neurons = GetNeurons(neuronsCount, weightsCount);
+        var weights = GetMatrix(neuronsCount, weightsCount);
+        var offsets = GetArray(neuronsCount);
 
-        return new HiddenLayer { Neurons = neurons, AReLU = aLReLU };
+
+        return new HiddenLayer { Weights = weights, Offsets = offsets, AReLU = aLReLU };
     }
 
     public NeuronNetwork GetNeuronNetwork(int signsCount, int classificationsCount, int hiddenNeuronsInLayerCount, double aLReLU, double studySpeed)

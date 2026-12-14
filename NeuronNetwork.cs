@@ -6,8 +6,8 @@ namespace NeuronPerceptron;
 
 class NeuronNetwork
 {
-    public required HiddenLayer HiddenLayer { get; set; }
-    public required OutputLayer OutputLayer { get; set; }
+    public required MatrixLayer HiddenLayer { get; set; }
+    public required MatrixLayer OutputLayer { get; set; }
 
 
     public required double AReLU { get; set; }
@@ -49,7 +49,7 @@ class NeuronNetwork
         
         var outputErrors = OutputLayer.GetErrors(hiddenPredict, rightAnswer);
 
-        double[] hiddenErrors = new double[HiddenLayer.Neurons.Length];
+        double[] hiddenErrors = new double[HiddenLayer.GetMatrixDimension().m]; // m - neurons count
 
 
         for (int i = 0; i < hiddenErrors.Length; i++)
@@ -58,24 +58,24 @@ class NeuronNetwork
             double sum = 0;
 
             for (int j = 0; j < weights.Length; j++)
-            {
                 sum += outputErrors[j] * weights[j];
-            }
 
             sum *= hiddenPredict[i] > 0 ? 1 : AReLU;
 
             hiddenErrors[i] = sum;
         }
 
-        HiddenLayer.Train(inputs, hiddenErrors, StudySpeed);
 
-        OutputLayer.Train(hiddenPredict, rightAnswer, StudySpeed);
+
+        HiddenLayer.Train(inputs, StudySpeed, errors: hiddenErrors);
+        OutputLayer.Train(hiddenPredict, StudySpeed, rightAnswers: rightAnswer);
+
+
+
+
 
         crossEntropy = 0;
-
         for (int i = 0; i < outputPredict.Length; i++)
-        {
-            crossEntropy += rightAnswer[i] * Math.Log(outputPredict[i]);
-        }
+            crossEntropy -= rightAnswer[i] * Math.Log(outputPredict[i]);
     }
 }

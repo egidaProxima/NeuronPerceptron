@@ -37,7 +37,7 @@ class IOManager
             // A
             new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Teeth), Animals.Mammal, "dolphin"),
             new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin), Animals.Mammal, "whale"),
-            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Teeth), Animals.Mammal, "hypo"),
+            //new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Teeth), Animals.Mammal, "hypo"),
 
 
             // B

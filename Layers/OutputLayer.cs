@@ -6,16 +6,11 @@ using System.Threading.Tasks;
 
 namespace NeuronPerceptron.Layers;
 
-class OutputLayer : Layer
+class OutputLayer : MatrixLayer
 {
-    public override double[] Predict(double[] inputs)
+    public new double[] Predict(double[] inputs)
     {
-        var neuronPredictions = new double[Neurons.Length];
-
-        for (int i = 0; i < Neurons.Length; i++)
-        {
-            neuronPredictions[i] = Neurons[i].Predict(inputs);
-        }
+        var neuronPredictions = base.Predict(inputs);
 
         var neuronsDecision = Functions.SoftMax(neuronPredictions);
 
@@ -23,18 +18,8 @@ class OutputLayer : Layer
     }
 
 
-    public override void Train(double[] inputs, double[] rightAnswer, double studySpeed)
-    {
-        var errors = GetErrors(inputs, rightAnswer);
-
-
-        for (int i = 0; i < Neurons.Length; i++)
-        {
-            Neurons[i].Train(inputs, errors[i], studySpeed);
-        }
-    }
     
-    public double[] GetErrors(double[] inputs, double[] rightAnswer)
+    /*public double[] GetErrors(double[] inputs, double[] rightAnswer)
     {
         var neuronsDecision = Predict(inputs);
 
@@ -45,9 +30,9 @@ class OutputLayer : Layer
         }
 
         return errors;
-    }
+    }*/
 
-    public double[] GetWeights(int weightIndex)
+    /*public double[] GetWeights(int weightIndex)
     {
         double[] weights = new double[Neurons.Length];
 
@@ -57,5 +42,5 @@ class OutputLayer : Layer
         }
 
         return weights;
-    }
+    }*/
 }

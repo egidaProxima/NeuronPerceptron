@@ -1,13 +1,13 @@
 ﻿using System.Text;
 
-namespace NeuronPerceptron.Layers;
+namespace NeuronPerceptron._old;
 
-abstract class Layer
+abstract class NeuronLayer 
 {
     public Neuron[] Neurons { get; set; } = null!;
 
 
-    public Layer()
+    public NeuronLayer()
     {
 
     }
@@ -23,10 +23,10 @@ abstract class Layer
 
             for (int j = 0; j < weights.Length; j++)
             {
-                sb.Append($"   w {j}: {weights[j]}");
+                sb.Append($"   w {j}: {Math.Round(weights[j], 3)}");
             }
 
-            sb.Append($"   offset: {Neurons[i].NeuronParams.Offset}");
+            sb.Append($"   offset: {Math.Round(Neurons[i].NeuronParams.Offset, 3)}");
         }
 
         return sb.ToString();
