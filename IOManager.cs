@@ -34,25 +34,46 @@ class IOManager
 
         _rawTrainData =
         [
-            new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Flies), Animals.Bird, "eagle"),
+            // A
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Teeth), Animals.Mammal, "dolphin"),
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin), Animals.Mammal, "whale"),
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Teeth), Animals.Mammal, "hypo"),
+
+
+            // B
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Eggs), Animals.Fish, "catfish"),
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Eggs), Animals.Fish, "frog"),
+
+            // C
+            new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Fur, Signs.Swims), Animals.Mammal, "platypus"),
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs, Signs.Fur), Animals.Mammal, "echidna"),
+
+            // D
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Beak, Signs.Eggs), Animals.Bird, "penguin"),
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs), Animals.Bird, "dolphin"),
+
+
+            /*new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Flies), Animals.Bird, "eagle"),
             new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Swims), Animals.Bird, "penguin"),
             new(_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs), Animals.Bird, "ostrich"),
 
-            
-            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs, Signs.Skin, Signs.Teeth, Signs.Scales), Animals.Fish, "shark"),
-            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Flies, Signs.Eggs, Signs.Scales), Animals.Fish, "fly-fish"),
+                  
+            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs, Signs.Skin, Signs.Teeth, Signs.Scales, Signs.Gills), Animals.Fish, "shark"),
+            new(_encoder.GetCodeBySigns(Signs.Swims, Signs.Flies, Signs.Eggs, Signs.Scales, Signs.Gills), Animals.Fish, "fly-fish"),
 
 
             new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin, Signs.Teeth), Animals.Mammal, "dolphin"),
             new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Flies, Signs.Skin, Signs.Teeth), Animals.Mammal, "bat"),
-            //new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Fur, Signs.Swims), Animals.Mammal, "platypus"),
             new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Swims, Signs.Teeth), Animals.Mammal, "dog"),
+                        new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Fur, Signs.Swims), Animals.Mammal, "platypus"),
             new (_encoder.GetCodeBySigns(Signs.Fur, Signs.Teeth), Animals.Mammal, "cat"),
 
 
             new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Teeth, Signs.Swims, Signs.Scales), Animals.Reptile, "crocodile"),
-            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin, Signs.Scales), Animals.Reptile, "snake"),
-            //new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin), Animals.Reptile, "snake"),
+            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin, Signs.Scales), Animals.Reptile, "snake-boa"),
+            new(_encoder.GetCodeBySigns(Signs.Eggs, Signs.Swims, Signs.Skin, Signs.Scales, Signs.Teeth), Animals.Reptile, "snake-viper"),
+            //new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth, Signs.Beak, Signs.Eggs, Signs.Flies), Animals.Reptile, "ptyro"),
+            */
         ];
 
         _trainData = BuildData(_rawTrainData);
@@ -60,13 +81,11 @@ class IOManager
 
         _rawTestData =
         [
-            new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth), Animals.Mammal, "cat-bald"),
-            //new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Fur, Signs.Swims), Animals.Mammal, "platypus"),
+
+            /*new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth), Animals.Mammal, "cat-bald"),
             new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin), Animals.Mammal, "hypo"),
-            //new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth, Signs.Beak, Signs.Eggs, Signs.Flies), Animals.Reptile, "ptyro"),
 
-            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin), Animals.Mammal, "whale"),
-
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Skin), Animals.Mammal, "whale"),*/
             //new (_encoder.GetCodeBySigns(Signs.Skin, Signs.Teeth, Signs.Fur), Animals.Mammal, "lion"),
         ];
 

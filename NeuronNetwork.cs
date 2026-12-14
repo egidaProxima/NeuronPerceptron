@@ -41,9 +41,11 @@ class NeuronNetwork
         return predict;
     }
 
-    public void Train(double[] inputs, double[] rightAnswer)
+    public void Train(double[] inputs, double[] rightAnswer, out double crossEntropy)
     {
         var hiddenPredict = HiddenPredict(inputs);
+
+        var outputPredict = OutputLayer.Predict(hiddenPredict);
         
         var outputErrors = OutputLayer.GetErrors(hiddenPredict, rightAnswer);
 
@@ -68,5 +70,12 @@ class NeuronNetwork
         HiddenLayer.Train(inputs, hiddenErrors, StudySpeed);
 
         OutputLayer.Train(hiddenPredict, rightAnswer, StudySpeed);
+
+        crossEntropy = 0;
+
+        for (int i = 0; i < outputPredict.Length; i++)
+        {
+            crossEntropy += rightAnswer[i] * Math.Log(outputPredict[i]);
+        }
     }
 }

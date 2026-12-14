@@ -91,8 +91,15 @@ class Generator
 
     public NeuronNetwork GetNeuronNetwork(int signsCount, int classificationsCount, int hiddenNeuronsInLayerCount, double aLReLU, double studySpeed)
     {
+        //Console.WriteLine($"hidden layer settings: neurons: {hiddenNeuronsInLayerCount}, weights: {signsCount}");
+        //Console.WriteLine($"output layer settings: neurons: {classificationsCount}, weights: {hiddenNeuronsInLayerCount}");
+
         var hiddenLayer = GetHiddenLayer(hiddenNeuronsInLayerCount, signsCount, aLReLU);
         var outputLayer = GetOutputLayer(classificationsCount, hiddenNeuronsInLayerCount);
+
+
+        //Console.WriteLine($"hidden layer actual: neurons: {hiddenLayer.Neurons.Length}, weights: {hiddenLayer.Neurons[0].GetWeights().Length}");
+        //Console.WriteLine($"output layer actual: neurons: {outputLayer.Neurons.Length}, weights: {outputLayer.Neurons[0].GetWeights().Length}");
 
         var network = new NeuronNetwork { HiddenLayer = hiddenLayer, OutputLayer = outputLayer, StudySpeed = studySpeed, AReLU = aLReLU };
 

@@ -21,8 +21,8 @@ public enum Signs
     Swims,
     Skin,
     Teeth,
-    Scales,
-
+    //Scales,
+    //Gills
 }
 
 
