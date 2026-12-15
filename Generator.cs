@@ -108,6 +108,7 @@ class Generator
         var weights = GetMatrix(neuronsCount, weightsCount);
         var offsets = GetArray(neuronsCount);
 
+
         return new OutputLayer { Weights = weights, Offsets = offsets };
     }
 
@@ -129,8 +130,8 @@ class Generator
         var outputLayer = GetOutputLayer(classificationsCount, hiddenNeuronsInLayerCount);
 
 
-        //Console.WriteLine($"hidden layer actual: neurons: {hiddenLayer.Neurons.Length}, weights: {hiddenLayer.Neurons[0].GetWeights().Length}");
-        //Console.WriteLine($"output layer actual: neurons: {outputLayer.Neurons.Length}, weights: {outputLayer.Neurons[0].GetWeights().Length}");
+        //Console.WriteLine($"hidden layer actual: neurons: {hiddenLayer.Weights.GetLength(0)}, weights: {hiddenLayer.Weights.GetLength(1)}");
+        //Console.WriteLine($"output layer actual: neurons: {outputLayer.Weights.GetLength(0)}, weights: {outputLayer.Weights.GetLength(1)}");
 
         var network = new NeuronNetwork { HiddenLayer = hiddenLayer, OutputLayer = outputLayer, StudySpeed = studySpeed, AReLU = aLReLU };
 

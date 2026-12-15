@@ -6,8 +6,8 @@ namespace NeuronPerceptron;
 
 class NeuronNetwork
 {
-    public required MatrixLayer HiddenLayer { get; set; }
-    public required MatrixLayer OutputLayer { get; set; }
+    public required HiddenLayer HiddenLayer { get; set; }
+    public required OutputLayer OutputLayer { get; set; }
 
 
     public required double AReLU { get; set; }
@@ -41,20 +41,20 @@ class NeuronNetwork
         return predict;
     }
 
-    public void Train(double[] inputs, double[] rightAnswer, out double crossEntropy)
+
+    public void AccumulateGradients(double[] inputs, double[] rightAnswer)
     {
         var hiddenPredict = HiddenPredict(inputs);
 
-        var outputPredict = OutputLayer.Predict(hiddenPredict);
-        
         var outputErrors = OutputLayer.GetErrors(hiddenPredict, rightAnswer);
+
 
         double[] hiddenErrors = new double[HiddenLayer.GetMatrixDimension().m]; // m - neurons count
 
 
         for (int i = 0; i < hiddenErrors.Length; i++)
         {
-            double[] weights = OutputLayer.GetWeights(i); // i'th of weights of neurons of output layer 
+            double[] weights = OutputLayer.GetWeights(i); // i'th weight of each neuron of output layer 
             double sum = 0;
 
             for (int j = 0; j < weights.Length; j++)
@@ -67,15 +67,29 @@ class NeuronNetwork
 
 
 
-        HiddenLayer.Train(inputs, StudySpeed, errors: hiddenErrors);
-        OutputLayer.Train(hiddenPredict, StudySpeed, rightAnswers: rightAnswer);
+        HiddenLayer.AccumulateGradients(inputs, errors: hiddenErrors);
+        OutputLayer.AccumulateGradients(hiddenPredict, rightAnswers: rightAnswer);
+
+    }
+
+    public void ApplyGradients(double studySpeed, int batchSize)
+    {
+        HiddenLayer.ApplyGradients(studySpeed, batchSize);
+        OutputLayer.ApplyGradients(studySpeed, batchSize);
+    }
+
+    
+    public double CheckEntropy(double[] inputs, double[] rightAnswer)
+    {
+        var hiddenPredict = HiddenPredict(inputs);
+        var outputPredict = OutputLayer.Predict(hiddenPredict);    
 
 
 
-
-
-        crossEntropy = 0;
+        double crossEntropy = 0;
         for (int i = 0; i < outputPredict.Length; i++)
             crossEntropy -= rightAnswer[i] * Math.Log(outputPredict[i]);
+
+        return crossEntropy;
     }
 }

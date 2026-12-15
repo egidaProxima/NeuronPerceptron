@@ -12,13 +12,16 @@ namespace NeuronPerceptron.Layers;
 //    LeakyReLu
 //}
 
-public abstract class MatrixLayer : ILayer
+public abstract class MatrixLayer// : ILayer
 {
+    // m - neurons count, n - weights count
+
     public double[,] Weights { get; set; } = null!;
     public double[] Offsets { get; set; } = null!;
 
-    
 
+    private double[,] _weightGradients = null!;
+    private double[] _offsetGradients = null!;
 
 
     public MatrixLayer()
@@ -27,27 +30,55 @@ public abstract class MatrixLayer : ILayer
     }
 
 
-    public double[] Predict(double[] inputs)
+    public abstract double[] Predict(double[] inputs);
+
+
+    public void AccumulateGradients(double[] inputs, double[]? errors = null, double[]? rightAnswers = null)
     {
         (int m, int n) = GetMatrixDimension();
 
-        double[] predictions = new double[m];
+        if (_weightGradients == null)
+        {
+            _weightGradients = new double[m,n];
+            _offsetGradients = new double[m];
+        }
+
+        errors ??= GetErrors(inputs, rightAnswers!);
 
 
         for (int neuron = 0; neuron < m; neuron++)
         {
-            double prediction = 0;
             for (int weight = 0; weight < n; weight++)
             {
-                prediction += Weights[neuron, weight] * inputs[weight];
+                _weightGradients[neuron, weight] += errors[neuron] * inputs[weight];
             }
 
-            predictions[neuron] = prediction + Offsets[neuron];
+            _offsetGradients[neuron] += errors[neuron];
+        }
+    }
+    
+    public void ApplyGradients(double studySpeed, int batchSize)
+    {
+        (int m, int n) = GetMatrixDimension();
+
+
+        for (int neuron = 0; neuron < m; neuron++)
+        {
+            for (int weight = 0; weight < n; weight++)
+            {
+                Weights[neuron, weight] -= _weightGradients[neuron, weight] / batchSize  * studySpeed;
+            }
+
+            Offsets[neuron] -= _offsetGradients[neuron] * studySpeed;
         }
 
-        return predictions;
+
+
+        _weightGradients = null!;
+        _offsetGradients = null!;
     }
 
+    /*
     public void Train(double[] inputs, double studySpeed, double[]? errors = null, double[]? rightAnswers = null)
     {
         errors ??= GetErrors(inputs, rightAnswers!);
@@ -63,9 +94,8 @@ public abstract class MatrixLayer : ILayer
             }
 
             Offsets[neuron] -= studySpeed * errors[neuron];
-
         }
-    }
+    }*/
 
     public double[] GetErrors(double[] inputs, double[] rightAnswer)
     {
@@ -82,6 +112,7 @@ public abstract class MatrixLayer : ILayer
 
         return errors;
     }
+
 
     public double[] GetWeights(int weightIndex)
     {

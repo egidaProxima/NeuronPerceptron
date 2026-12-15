@@ -50,7 +50,7 @@ class IOManager
 
             // D
             new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Beak, Signs.Eggs), Animals.Bird, "penguin"),
-            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs), Animals.Bird, "dolphin"),
+            new (_encoder.GetCodeBySigns(Signs.Swims, Signs.Eggs), Animals.Bird, "ostrich"),
 
 
             /*new (_encoder.GetCodeBySigns(Signs.Beak, Signs.Eggs, Signs.Flies), Animals.Bird, "eagle"),

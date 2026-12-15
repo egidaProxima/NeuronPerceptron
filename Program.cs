@@ -67,57 +67,92 @@ List<InputData> trainDataList = ioManager.GetTrainData().ToList();
 InputData[] trainDataArray = trainDataList.ToArray();
 
 
-int trainCount = 100;
+int trainCount = 1000;
 
-double batchPercentOfTheData = 0.25;
+double batchPercentOfTheData = 0.5;
 
 int batchSize = Math.Min((int)(trainDataArray.Length * batchPercentOfTheData), trainDataArray.Length);
 
 
 double totalEntropy = 0;
 
-// 15, 15.1, 15.2, 17, 19, итоговый тест по теории проектирования 
+
+var hiddenWeights = network.HiddenLayer.Weights;
+var hiddenOffsets = network.HiddenLayer.Offsets;
+
+var outputWeights = network.OutputLayer.Weights;
+var outputOffsets = network.OutputLayer.Offsets;
+
+
+
+var hiddenLayerControlPoint = CopyLayer(hiddenWeights, hiddenOffsets);
+var outputLayerControlPoint = CopyLayer(outputWeights, outputOffsets);
+
 
 for (int i = 0; i < trainCount; i++)
 {
-    //Random.Shared.Shuffle(trainDataArray);
-
+    Random.Shared.Shuffle(trainDataArray);
 
     // one train
     for (int b = 0; b < trainDataArray.Length; b += batchSize)
     {
-
-
         //one batch
         for (int j = b; j < b + Math.Min(batchSize, trainDataArray.Length); j++)
         {
-            network.Train(inputs: trainDataArray[j].Signs, trainDataArray[j].RightAnswer, out var entropy);
+            network.AccumulateGradients(inputs: trainDataArray[j].Signs, trainDataArray[j].RightAnswer);
 
-            totalEntropy += entropy;
+            totalEntropy += network.CheckEntropy(inputs: trainDataArray[j].Signs, trainDataArray[j].RightAnswer);
         }
+
+        network.ApplyGradients(studySpeed, batchSize);
     }
 
 
-    if(i % 10 == 0)
+    if (i % 10 == 0)
         Console.WriteLine(Math.Round(totalEntropy, 3));
 
-    /*
-    Console.WriteLine($"hidden weights matrix");
-    var hiddenNeurons = network.HiddenLayer.Weights;
-    for (int m = 0; m < hiddenNeurons.GetLength(0); m++)
-    {
-        for (int n = 0; n < hiddenNeurons.GetLength(1); n++)
-        {
-            Console.Write($" {Math.Round(hiddenNeurons[m,n],2)}");
-        }
-        Console.WriteLine();
-    }*/
+    
+    //Console.WriteLine($"\n\n\n --- hidden matrix --- \n\n\n");
+    //PrintLayer(hiddenWeights, hiddenOffsets);
+    //Console.WriteLine($"\n\n\n --- output matrix --- \n\n\n");
+    //PrintLayer(outputWeights, outputOffsets);
 
-   totalEntropy = 0;
+    totalEntropy = 0;
+}
+
+/*(int m, int n) = (hiddenWeights.GetLength(0), hiddenWeights.GetLength(1));
+
+
+Console.WriteLine($"\n\n\n --- CONTROL CHANGES (HIDDEN) --- \n\n\n");
+
+for (int neuron = 0; neuron < m; neuron++)
+{
+    Console.WriteLine($"W:");
+    for (int weight = 0; weight < n; weight++)
+    {
+        var w = hiddenWeights[neuron, weight] - hiddenLayerControlPoint.weights[neuron, weight];
+        Console.Write($"  {Math.Round(w, 3)}");
+    }
+    var o = hiddenOffsets[neuron] - hiddenLayerControlPoint.offsets[neuron];
+    Console.WriteLine($"\nO:  {Math.Round(o, 3)}");
 }
 
 
+(m, n) = (outputWeights.GetLength(0), outputWeights.GetLength(1));
 
+
+Console.WriteLine($"\n\n\n --- CONTROL CHANGES (OUTPUT) --- \n\n\n");
+for (int neuron = 0; neuron < m; neuron++)
+{
+    Console.WriteLine($"W:");
+    for (int weight = 0; weight < n; weight++)
+    {
+        var w = outputWeights[neuron, weight] - outputLayerControlPoint.weights[neuron, weight];
+        Console.Write($"  {Math.Round(w, 3)}");
+    }
+    var o = outputOffsets[neuron] - outputLayerControlPoint.offsets[neuron];
+    Console.WriteLine($"\nO:  {Math.Round(o, 3)}");
+}*/
 
 
 trainDataList.AddRange(ioManager.GetTestData().ToList());
@@ -149,4 +184,36 @@ void PrintMessage(int i)
         foreach (var pr in predict)
             Console.WriteLine($"    {Math.Round(pr, 3)}");
     }
+}
+
+void PrintLayer(double[,] weights, double[] offsets)
+{
+    for (int m = 0; m < weights.GetLength(0); m++)
+    {
+        Console.WriteLine("W:");
+        for (int n = 0; n < weights.GetLength(1); n++)
+        {
+            Console.Write($" {Math.Round(weights[m, n], 2)}");
+        }
+        Console.WriteLine($"\nO: {Math.Round(offsets[m], 2)}");
+    }
+}
+
+(double[,] weights, double[] offsets) CopyLayer(double[,] weights, double[] offsets)
+{
+    (int m, int n) = (weights.GetLength(0), weights.GetLength(1));
+
+    var newWeights = new double[m, n];
+    var newOffsets = new double[m];
+
+    for (int neuron = 0; neuron < m; neuron++)
+    {
+        for (int weight = 0; weight < n; weight++)
+        {
+            newWeights[neuron, weight] = weights[neuron, weight];
+        }
+        newOffsets[neuron] = offsets[neuron];
+    }
+
+    return (newWeights, newOffsets);
 }
