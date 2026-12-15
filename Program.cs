@@ -71,7 +71,7 @@ int trainCount = 1000;
 
 double batchPercentOfTheData = 0.5;
 
-int batchSize = Math.Min((int)(trainDataArray.Length * batchPercentOfTheData), trainDataArray.Length);
+int batchSize = 4; /*Math.Min((int)(trainDataArray.Length * batchPercentOfTheData), trainDataArray.Length);*/
 
 
 double totalEntropy = 0;
